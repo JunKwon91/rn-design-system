@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rn-design-system 결과 보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Inter:wght@400;600&family=Manrope:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/plan.css">
+<link rel="stylesheet" href="assets/ds.css">
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <b>rn-design-system</b>
+    <nav class="docs" aria-label="문서"><a href="index.html">기획서</a><a href="report.html" aria-current="page">결과 보고서</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="목차">
+  <b>목차</b>
+  <ol>
+    <li><a href="#cover">문서 정보</a></li>
+    <li><a href="#summary">1. 결과 요약</a></li>
+    <li><a href="#criteria">2. 성공 기준 달성</a></li>
+    <li><a href="#changes">3. 계획 대비 변경</a></li>
+    <li><a href="#tokens">4. 토큰 결과</a></li>
+    <li><a href="#components">5. 컴포넌트별 결과</a></li>
+    <li><a href="#issues">6. 문제 해결 기록</a></li>
+    <li><a href="#retro">7. 회고</a></li>
+    <li><a href="#next">8. 다음 단계</a></li>
+  </ol>
+</nav>
+
+<main class="sheet">
+<section class="cover" id="cover">
+  <p class="kind">결과 보고서</p>
+  <h1>rn-design-system v2.3.1 결과 보고서</h1>
+  <p class="lead">기획서에서 정한 범위와 성공 기준에 비추어 v1.0.0부터 v2.3.1까지의 결과를 정리한 보고서입니다. Figma와 코드의 일치 여부, 실제 앱에 쓰면서 바꾼 점, 해결한 문제, 회고와 다음 단계를 담았습니다.</p>
+  <div class="scroll"><table class="info">
+    <tbody>
+      <tr><th>문서명</th><td>rn-design-system 결과 보고서</td><th>버전</th><td>v1.0</td></tr>
+      <tr><th>대상</th><td>라이브러리 v2.3.1 (2026년 8월)</td><th>작성</th><td>JunKwon91</td></tr>
+      <tr><th>작성 시점</th><td>v2.3.1 공개 후</td><th>관련 문서</th><td><a href="index.html">기획서</a>, <a href="https://github.com/JunKwon91/rn-design-system/blob/main/DECISIONS.md">DECISIONS.md</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>변경 이력</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>버전</th><th>일자</th><th>내용</th></tr></thead>
+    <tbody><tr><td>v1.0</td><td>2026.12.08</td><td>최초 작성</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="summary">
+  <h2>1. 결과 요약</h2>
+  <p class="quote">분기 시점 21개였던 컴포넌트를 8개 카테고리 37개로 늘려 설치형 라이브러리(v2.0.0)로 전환했고, 성공 기준 다섯 가지(S1–S5)를 모두 달성했습니다. Figma 변수와 코드 토큰은 여섯 개 컬렉션 모두 개수가 같습니다. LottoStats가 자체 공통 컴포넌트를 모두 지우고 이 라이브러리를 쓰며, 실제 시안을 조립하다 드러난 문제(터치 영역, 라이트 모드 대비)를 v2.3.x에서 고쳤습니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><th>버전</th><td>v2.3.1 (태그 8개, v1.0.0 2026.05.19 – v2.3.1 2026.08.14)</td></tr>
+      <tr><th>컴포넌트</th><td>37개 (화면 요소 33 + 전역 Host 4), 8개 카테고리</td></tr>
+      <tr><th>토큰</th><td>원시 색 44 · 의미 색 28 · 글꼴 12 · 간격 14 · 둥글기 7 · 상호작용 2</td></tr>
+      <tr><th>사용처</th><td>LottoStats 앱이 v2.3.1 태그로 설치해 사용</td></tr>
+      <tr><th>품질</th><td>테스트 61개(12개 파일), PR마다 CI(lint · 타입 검사 · 테스트 · 빌드, Node 22·24)</td></tr>
+      <tr><th>기록</th><td>설계 결정 51건 (ADR)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>1.1 갤러리 앱</h3>
+  <div class="reel" style="--n:4">
+    <figure><img src="assets/gallery/home-dark.jpg" data-light="assets/gallery/home-light.jpg" alt="갤러리 홈"><figcaption>갤러리 홈</figcaption></figure>
+    <figure><img src="assets/gallery/button-dark.jpg" data-light="assets/gallery/button-light.jpg" alt="Button"><figcaption>Button</figcaption></figure>
+    <figure><img src="assets/gallery/dialog-dark.jpg" data-light="assets/gallery/dialog-light.jpg" alt="Dialog"><figcaption>Dialog</figcaption></figure>
+    <figure><img src="assets/gallery/bottom-sheet-single-snap-dark.jpg" data-light="assets/gallery/bottom-sheet-single-snap-light.jpg" alt="BottomSheet"><figcaption>BottomSheet</figcaption></figure>
+  </div>
+</section>
+
+<section id="criteria">
+  <h2>2. 성공 기준 달성</h2>
+  <p class="note"><a href="index.html#scope">기획서 2.2</a>에서 정한 기준입니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>번호</th><th>기준</th><th class="c">결과</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td class="id">S1</td><td>두 모드가 같은 토큰 키를 모두 가짐</td><td class="c"><span class="tag ok">달성</span></td><td>라이트·다크 색 객체가 같은 인터페이스(28개 키)를 만족해야 컴파일된다. 테마 교체 테스트로 실제 렌더된 색이 모드별 토큰 값과 일치하는지 확인 <span class="adr">ADR-04 · 44</span></td></tr>
+      <tr><td class="id">S2</td><td>Figma 변수와 코드 토큰 1:1</td><td class="c"><span class="tag ok">달성</span></td><td>원시 색·의미 색·글꼴·간격·둥글기·상호작용 여섯 컬렉션의 개수가 Figma와 코드에서 모두 같다. 4.1 참고 <span class="adr">ADR-08</span></td></tr>
+      <tr><td class="id">S3</td><td>WCAG AA 대비</td><td class="c"><span class="tag ok">달성</span></td><td>삭제 버튼·오류 색 17개 조합(다크 10 · 라이트 7)을 측정해 모두 AA 이상. 라이트에서 미달이던 상태 색 4종(성공·경고·오류·정보)은 진한 값으로 바꿔 모드별로 분리 <span class="adr">ADR-34 · 37</span></td></tr>
+      <tr><td class="id">S4</td><td>설치형 라이브러리</td><td class="c"><span class="tag ok">달성</span></td><td>react-native-builder-bob으로 commonjs · module · 타입 선언 생성. 설치할 때 빌드가 돌고, CI가 매 PR에서 빌드를 확인 <span class="adr">ADR-40 · 45</span></td></tr>
+      <tr><td class="id">S5</td><td>LottoStats 공통 UI를 라이브러리로</td><td class="c"><span class="tag ok">달성</span></td><td>세 차례 교체로 앱의 자체 공통 컴포넌트 파일이 0개가 되었고, 앱 코드 3,341줄이 삭제됐다. 앱에는 당첨공·차트 같은 로또 전용 컴포넌트만 남았다</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="changes">
+  <h2>3. 계획 대비 변경</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>계획</th><th class="c">구분</th><th>결과와 이유</th></tr></thead>
+    <tbody>
+      <tr><td class="id">컴포넌트 수</td><td>21개, 7개 카테고리</td><td class="c"><span class="tag add">추가</span></td><td>37개, 8개 카테고리. 보강 후보 외에 RadioGroup, OptionCard, Popup, LinearProgress·CircularProgress를 더했다 <span class="adr">ADR-32 · 42</span></td></tr>
+      <tr><td class="id">modal 카테고리</td><td>Toast·Dialog는 feedback</td><td class="c"><span class="tag chg">변경</span></td><td>화면 위에 뜨고 전역 Host로 동작하는 Toast·Dialog·BottomSheet·Popup을 modal로 묶었다 <span class="adr">ADR-33</span></td></tr>
+      <tr><td class="id">애니메이션</td><td>React Native 기본 Animated</td><td class="c"><span class="tag chg">변경</span></td><td>Reanimated v4로 일괄 전환. BottomSheet 드래그·스냅을 UI 스레드에서 처리하기 위한 선행 작업 <span class="adr">ADR-26</span></td></tr>
+      <tr><td class="id">테마 타입</td><td>라이브러리가 전역 테마 타입을 선언</td><td class="c"><span class="tag chg">변경</span></td><td>라이브러리는 테마 타입만 내보내고, 전역 선언은 앱이 한다. 앱이 자기 토큰을 더할 때 충돌하지 않게 하기 위함. 6.2 참고 <span class="adr">ADR-39</span></td></tr>
+      <tr><td class="id">배포</td><td>npm 레지스트리 (후보)</td><td class="c"><span class="tag chg">변경</span></td><td>GitHub 태그 설치. 사용처가 내 앱들이라 레지스트리 배포 없이 태그로 버전을 고정한다</td></tr>
+      <tr><td class="id">글꼴</td><td>Manrope + Inter 고정</td><td class="c"><span class="tag chg">변경</span></td><td>앱이 글꼴을 바꿀 수 있게 타입을 넓히고 컴포넌트의 글꼴 직접 지정을 없앴다. ReadyGo가 Pretendard를 쓰기 위한 작업 <span class="adr">ADR-48 · 49</span></td></tr>
+      <tr><td class="id">아이콘</td><td>lucide만 사용</td><td class="c"><span class="tag add">추가</span></td><td>lucide에 없는 체크 모양을 위해 <code>createIcon</code> 기반 자체 SVG 아이콘을 더했다 <span class="adr">ADR-43</span></td></tr>
+      <tr><td class="id">테스트 · CI</td><td>없음</td><td class="c"><span class="tag add">추가</span></td><td>스토어 유닛 + 접근성 쿼리 컴포넌트 테스트 61개, GitHub Actions에서 Node 22·24로 검증하고 main 브랜치를 보호한다 <span class="adr">ADR-44 – 46</span></td></tr>
+      <tr><td class="id">터치 영역</td><td>요구사항에 없음</td><td class="c"><span class="tag add">추가</span></td><td>최소 44×44를 기본값으로 보장. 6.4 참고 <span class="adr">ADR-50</span></td></tr>
+      <tr><td class="id">Storybook</td><td>후속</td><td class="c"><span class="tag wait">미착수</span></td><td>example 갤러리 앱이 같은 역할을 하고 있어 미뤘다</td></tr>
+      <tr><td class="id">Expo · Web</td><td>후속</td><td class="c"><span class="tag wait">미착수</span></td><td>v2.x 이후 과제로 유지</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tokens">
+  <h2>4. 토큰 결과</h2>
+  <h3>4.1 Figma와 코드 일치</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>컬렉션</th><th class="c">Figma</th><th class="c">코드</th><th>코드 위치</th></tr></thead>
+    <tbody>
+      <tr><td>원시 색</td><td class="c">44</td><td class="c">44</td><td><code>colors.ts</code> primitives</td></tr>
+      <tr><td>의미 색 (Light · Dark)</td><td class="c">28</td><td class="c">28</td><td><code>ColorsShape</code></td></tr>
+      <tr><td>텍스트 스타일</td><td class="c">12</td><td class="c">12</td><td><code>TypographyShape</code></td></tr>
+      <tr><td>간격</td><td class="c">14</td><td class="c">14</td><td><code>spacing</code></td></tr>
+      <tr><td>둥글기</td><td class="c">7</td><td class="c">7</td><td><code>radius</code></td></tr>
+      <tr><td>상호작용</td><td class="c">2</td><td class="c">2</td><td><code>interaction</code> (눌림 0.70 · 비활성 0.50)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig mid"><img src="assets/figma/foundations.jpg" data-light="assets/figma/foundations-light.jpg" alt="DesignSystem Figma Foundations 페이지"><figcaption>Figma Foundations 페이지</figcaption></figure>
+  <p class="note">4.2–4.4의 표는 저장소의 <code>src/theme</code>에서 직접 뽑은 값입니다.</p>
+  <h3>4.2 의미 색 28개</h3>
+  <div class="scroll"><table class="tokens"><thead><tr><th>토큰</th><th>역할</th><th>라이트</th><th>다크</th></tr></thead><tbody><tr class="gs"><td><code>bg.canvas</code></td><td>화면 전체 배경</td><td class="tok"><i class="sw" style="background:#E2E8F0"></i><code>#E2E8F0</code><span class="pn">slate[200]</span></td><td class="tok"><i class="sw" style="background:#16191F"></i><code>#16191F</code><span class="pn">slateDark[900]</span></td></tr><tr><td><code>bg.sectionMain</code></td><td>메인 화면 그룹 배경</td><td class="tok"><i class="sw" style="background:#16191F"></i><code>#16191F</code><span class="pn">slateDark[900]</span></td><td class="tok"><i class="sw" style="background:#F8FAFC"></i><code>#F8FAFC</code><span class="pn">slate[50]</span></td></tr><tr><td><code>bg.sectionSub</code></td><td>서브 화면 그룹 배경</td><td class="tok"><i class="sw" style="background:#0B0E15"></i><code>#0B0E15</code><span class="pn">slate[950]</span></td><td class="tok"><i class="sw" style="background:#F1F5F9"></i><code>#F1F5F9</code><span class="pn">slate[100]</span></td></tr><tr class="gs"><td><code>surface.base</code></td><td>최상위 표면 (Dialog·Toast)</td><td class="tok"><i class="sw" style="background:#FFFFFF"></i><code>#FFFFFF</code><span class="pn">white</span></td><td class="tok"><i class="sw" style="background:#16191F"></i><code>#16191F</code><span class="pn">slateDark[900]</span></td></tr><tr><td><code>surface.containerLowest</code></td><td>가장 낮은 컨테이너 (Input)</td><td class="tok"><i class="sw" style="background:#FFFFFF"></i><code>#FFFFFF</code><span class="pn">white</span></td><td class="tok"><i class="sw" style="background:#0C0E14"></i><code>#0C0E14</code><span class="pn">slateDark[950]</span></td></tr><tr><td><code>surface.containerLow</code></td><td>낮은 컨테이너 (헤더)</td><td class="tok"><i class="sw" style="background:#F8FAFC"></i><code>#F8FAFC</code><span class="pn">slate[50]</span></td><td class="tok"><i class="sw" style="background:#1C1F26"></i><code>#1C1F26</code><span class="pn">slateDark[850]</span></td></tr><tr><td><code>surface.container</code></td><td>표준 카드</td><td class="tok"><i class="sw" style="background:#F1F5F9"></i><code>#F1F5F9</code><span class="pn">slate[100]</span></td><td class="tok"><i class="sw" style="background:#282C35"></i><code>#282C35</code><span class="pn">slateDark[800]</span></td></tr><tr><td><code>surface.containerHigh</code></td><td>강조 컨테이너 (선택 항목)</td><td class="tok"><i class="sw" style="background:#E2E8F0"></i><code>#E2E8F0</code><span class="pn">slate[200]</span></td><td class="tok"><i class="sw" style="background:#373B45"></i><code>#373B45</code><span class="pn">slateDark[780]</span></td></tr><tr><td><code>surface.containerHighest</code></td><td>5단 마지막 단계 (예비)</td><td class="tok"><i class="sw" style="background:#D6DDE6"></i><code>#D6DDE6</code><span class="pn">slate[250]</span></td><td class="tok"><i class="sw" style="background:#474B55"></i><code>#474B55</code><span class="pn">slateDark[720]</span></td></tr><tr><td><code>surface.inverse</code></td><td>반전 표면 (Tooltip)</td><td class="tok"><i class="sw" style="background:#16191F"></i><code>#16191F</code><span class="pn">slateDark[900]</span></td><td class="tok"><i class="sw" style="background:#F8FAFC"></i><code>#F8FAFC</code><span class="pn">slate[50]</span></td></tr><tr class="gs"><td><code>text.primary</code></td><td>본문</td><td class="tok"><i class="sw" style="background:#0F172A"></i><code>#0F172A</code><span class="pn">slate[900]</span></td><td class="tok"><i class="sw" style="background:#E1E2EC"></i><code>#E1E2EC</code><span class="pn">slateDark[200]</span></td></tr><tr><td><code>text.secondary</code></td><td>부제목·설명</td><td class="tok"><i class="sw" style="background:#334155"></i><code>#334155</code><span class="pn">slate[700]</span></td><td class="tok"><i class="sw" style="background:#C2C6D6"></i><code>#C2C6D6</code><span class="pn">slateDark[300]</span></td></tr><tr><td><code>text.muted</code></td><td>흐린 부가 정보</td><td class="tok"><i class="sw" style="background:#64748B"></i><code>#64748B</code><span class="pn">slate[500]</span></td><td class="tok"><i class="sw" style="background:#A2A5B0"></i><code>#A2A5B0</code><span class="pn">slateDark[400]</span></td></tr><tr><td><code>text.primaryInverse</code></td><td>반전 표면 위 본문</td><td class="tok"><i class="sw" style="background:#E1E2EC"></i><code>#E1E2EC</code><span class="pn">slateDark[200]</span></td><td class="tok"><i class="sw" style="background:#0F172A"></i><code>#0F172A</code><span class="pn">slate[900]</span></td></tr><tr><td><code>text.secondaryInverse</code></td><td>반전 표면 위 설명</td><td class="tok"><i class="sw" style="background:#C2C6D6"></i><code>#C2C6D6</code><span class="pn">slateDark[300]</span></td><td class="tok"><i class="sw" style="background:#334155"></i><code>#334155</code><span class="pn">slate[700]</span></td></tr><tr class="gs"><td><code>border.default</code></td><td>기본 테두리</td><td class="tok"><i class="sw" style="background:#94A3B8"></i><code>#94A3B8</code><span class="pn">slate[400]</span></td><td class="tok"><i class="sw" style="background:#646976"></i><code>#646976</code><span class="pn">slateDark[700]</span></td></tr><tr><td><code>border.subtle</code></td><td>옅은 구분선</td><td class="tok"><i class="sw" style="background:#CBD5E1"></i><code>#CBD5E1</code><span class="pn">slate[300]</span></td><td class="tok"><i class="sw" style="background:#21252C"></i><code>#21252C</code><span class="pn">slateDark[870]</span></td></tr><tr><td><code>border.strong</code></td><td>강조 테두리</td><td class="tok"><i class="sw" style="background:#64748B"></i><code>#64748B</code><span class="pn">slate[500]</span></td><td class="tok"><i class="sw" style="background:#8C909F"></i><code>#8C909F</code><span class="pn">slateDark[500]</span></td></tr><tr><td><code>border.control</code></td><td>Checkbox·Radio 테두리</td><td class="tok"><i class="sw" style="background:#757680"></i><code>#757680</code><span class="pn">slate[450]</span></td><td class="tok"><i class="sw" style="background:#9CA0AD"></i><code>#9CA0AD</code><span class="pn">slateDark[450]</span></td></tr><tr><td><code>border.divider</code></td><td>목록 행 구분선</td><td class="tok"><i class="sw" style="background:#CBD5E1"></i><code>#CBD5E1</code><span class="pn">slate[300]</span></td><td class="tok"><i class="sw" style="background:#474B55"></i><code>#474B55</code><span class="pn">slateDark[720]</span></td></tr><tr class="gs"><td><code>primary.action</code></td><td>주 버튼 배경</td><td class="tok"><i class="sw" style="background:#3B82F6"></i><code>#3B82F6</code><span class="pn">brand.primaryLight</span></td><td class="tok"><i class="sw" style="background:#ADC6FF"></i><code>#ADC6FF</code><span class="pn">brand.primaryDark</span></td></tr><tr><td><code>primary.onAction</code></td><td>주 버튼 글자</td><td class="tok"><i class="sw" style="background:#FFFFFF"></i><code>#FFFFFF</code><span class="pn">직접값</span></td><td class="tok"><i class="sw" style="background:#0F172A"></i><code>#0F172A</code><span class="pn">slate[900]</span></td></tr><tr class="gs"><td><code>state.success</code></td><td>성공</td><td class="tok"><i class="sw" style="background:#166534"></i><code>#166534</code><span class="pn">state.successLight</span></td><td class="tok"><i class="sw" style="background:#22C55E"></i><code>#22C55E</code><span class="pn">state.successDark</span></td></tr><tr><td><code>state.warning</code></td><td>경고</td><td class="tok"><i class="sw" style="background:#92400E"></i><code>#92400E</code><span class="pn">state.warningLight</span></td><td class="tok"><i class="sw" style="background:#F59E0B"></i><code>#F59E0B</code><span class="pn">state.warningDark</span></td></tr><tr><td><code>state.error</code></td><td>오류 (글자·테두리)</td><td class="tok"><i class="sw" style="background:#B91C1C"></i><code>#B91C1C</code><span class="pn">state.errorLight</span></td><td class="tok"><i class="sw" style="background:#FFB4AB"></i><code>#FFB4AB</code><span class="pn">state.errorDark</span></td></tr><tr><td><code>state.errorAction</code></td><td>삭제 버튼 배경</td><td class="tok"><i class="sw" style="background:#A83B3B"></i><code>#A83B3B</code><span class="pn">state.errorActionLight</span></td><td class="tok"><i class="sw" style="background:#FFB4AB"></i><code>#FFB4AB</code><span class="pn">state.errorDark</span></td></tr><tr><td><code>state.info</code></td><td>정보</td><td class="tok"><i class="sw" style="background:#2563EB"></i><code>#2563EB</code><span class="pn">state.infoLight</span></td><td class="tok"><i class="sw" style="background:#ADC6FF"></i><code>#ADC6FF</code><span class="pn">state.infoDark</span></td></tr><tr class="gs"><td><code>overlay.scrim</code></td><td>모달 뒤 어두운 막</td><td class="tok"><i class="sw" style="background:rgba(0, 0, 0, 0.6)"></i><code>rgba(0, 0, 0, 0.6)</code><span class="pn">overlay.scrimLight</span></td><td class="tok"><i class="sw" style="background:rgba(0, 0, 0, 0.7)"></i><code>rgba(0, 0, 0, 0.7)</code><span class="pn">overlay.scrimDark</span></td></tr></tbody></table></div>
+  <h3>4.3 텍스트 스타일 12개</h3>
+  <div class="scroll"><table class="tokens"><thead><tr><th>스타일</th><th>글꼴</th><th class="c">크기</th><th class="c">굵기</th><th class="c">줄 높이</th><th>예시</th></tr></thead><tbody><tr><td><code>displayLg</code></td><td>Manrope</td><td class="c">32</td><td class="c">700</td><td class="c">38</td><td><span class="spec" style="font-family:Manrope,sans-serif;font-size:32px;font-weight:700;line-height:38px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>headlineMd</code></td><td>Manrope</td><td class="c">20</td><td class="c">600</td><td class="c">28</td><td><span class="spec" style="font-family:Manrope,sans-serif;font-size:20px;font-weight:600;line-height:28px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>headlineSm</code></td><td>Manrope</td><td class="c">17</td><td class="c">600</td><td class="c">22</td><td><span class="spec" style="font-family:Manrope,sans-serif;font-size:17px;font-weight:600;line-height:22px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>bodyBase</code></td><td>Inter</td><td class="c">16</td><td class="c">400</td><td class="c">24</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:16px;font-weight:400;line-height:24px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>bodySm</code></td><td>Inter</td><td class="c">14</td><td class="c">400</td><td class="c">20</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:14px;font-weight:400;line-height:20px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>bodyXs</code></td><td>Inter</td><td class="c">13</td><td class="c">400</td><td class="c">18</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:13px;font-weight:400;line-height:18px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>labelXs</code></td><td>Inter</td><td class="c">10</td><td class="c">600</td><td class="c">13</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:10px;font-weight:600;line-height:13px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>labelSm</code></td><td>Inter</td><td class="c">11</td><td class="c">600</td><td class="c">14</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:11px;font-weight:600;line-height:14px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>labelMd</code></td><td>Inter</td><td class="c">13</td><td class="c">600</td><td class="c">16</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;line-height:16px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>labelLg</code></td><td>Inter</td><td class="c">14</td><td class="c">600</td><td class="c">20</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;line-height:20px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>numericMd</code></td><td>Manrope</td><td class="c">14</td><td class="c">700</td><td class="c">20</td><td><span class="spec" style="font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:20px">디자인 시스템 Aa 123</span></td></tr><tr><td><code>labelCaps</code></td><td>Inter</td><td class="c">12</td><td class="c">600</td><td class="c">16</td><td><span class="spec" style="font-family:Inter,sans-serif;font-size:12px;font-weight:600;line-height:16px;text-transform:uppercase;letter-spacing:.6px">디자인 시스템 Aa 123</span></td></tr></tbody></table></div>
+  <h3>4.4 간격과 둥글기</h3>
+  <div class="scale"><div><i style="width:2px;height:2px"></i><b>none</b>0</div><div><i style="width:4px;height:4px"></i><b>xs</b>4</div><div><i style="width:8px;height:8px"></i><b>sm</b>8</div><div><i style="width:12px;height:12px"></i><b>md</b>12</div><div><i style="width:16px;height:16px"></i><b>lg</b>16</div><div><i style="width:24px;height:24px"></i><b>xl</b>24</div><div><i style="width:32px;height:32px"></i><b>2xl</b>32</div><div><i style="width:48px;height:48px"></i><b>3xl</b>48</div><div><i style="width:64px;height:64px"></i><b>4xl</b>64</div><div><i style="width:16px;height:16px"></i><b>containerMargin</b>16</div><div><i style="width:12px;height:12px"></i><b>gutter</b>12</div><div><i style="width:8px;height:8px"></i><b>stackSm</b>8</div><div><i style="width:16px;height:16px"></i><b>stackMd</b>16</div><div><i style="width:24px;height:24px"></i><b>stackLg</b>24</div></div>
+  <div class="scale"><div><i style="width:64px;height:48px;border-radius:0px"></i><b>none</b>0</div><div><i style="width:64px;height:48px;border-radius:4px"></i><b>sm</b>4</div><div><i style="width:64px;height:48px;border-radius:8px"></i><b>base</b>8</div><div><i style="width:64px;height:48px;border-radius:12px"></i><b>md</b>12</div><div><i style="width:64px;height:48px;border-radius:16px"></i><b>lg</b>16</div><div><i style="width:64px;height:48px;border-radius:24px"></i><b>xl</b>24</div><div><i style="width:64px;height:48px;border-radius:24px"></i><b>full</b>9999</div></div>
+</section>
+
+<section id="components">
+  <h2>5. 컴포넌트별 결과</h2>
+  <p class="note">컴포넌트마다 왼쪽에 Figma 컴포넌트 페이지, 오른쪽에 example 갤러리 앱의 iOS 시뮬레이터 캡처를 나란히 둡니다.</p>
+  <article class="cmp">
+    <div>
+      <h3>5.1 Button</h3>
+      <table><tbody><tr><th>구현</th><td>형태 3종(primary · secondary · destructive) × 크기 3종(sm · md · lg), 비활성 · 로딩 · 전체 폭. 눌림과 비활성은 공통 불투명도 토큰(0.70 · 0.50) <span class="adr">ADR-35</span></td></tr><tr><th>바뀐 점</th><td>md 높이 40 → 44, sm은 터치 확장 영역으로 44 확보 <span class="adr">ADR-50</span><br>라이트 destructive 배경을 전용 토큰으로 분리 <span class="adr">ADR-47</span></td></tr></tbody></table>
+    </div>
+    <figure class="pair" data-name="Button" data-figma="assets/figma/button.jpg" data-figma-light="assets/figma/button-light.jpg" data-code="assets/gallery/button-dark.jpg" data-code-light="assets/gallery/button-light.jpg"></figure>
+  </article>
+  <article class="cmp">
+    <div>
+      <h3>5.2 Input</h3>
+      <table><tbody><tr><th>구현</th><td>라벨 · 도움말 · 오류 · 비활성 상태. 포커스되면 테두리가 <code>primary.action</code>으로 바뀐다</td></tr><tr><th>판단</th><td>오류 글자는 라이트 표면 위 4.5:1을 넘도록 red-700(#B91C1C)을 쓴다 <span class="adr">ADR-37</span></td></tr></tbody></table>
+    </div>
+    <figure class="pair" data-name="Input" data-figma="assets/figma/input.jpg" data-figma-light="assets/figma/input-light.jpg" data-code="assets/gallery/input-dark.jpg" data-code-light="assets/gallery/input-light.jpg"></figure>
+  </article>
+  <article class="cmp">
+    <div>
+      <h3>5.3 Card</h3>
+      <table><tbody><tr><th>구현</th><td>제목 · 메타 · 구분선을 가진 카드. Outlined · Filled 두 형태와 밀도 조절</td></tr><tr><th>바뀐 점</th><td>그림자형 Elevated는 실제로 쓰이지 않았고, 앱에는 테두리 있는 카드(독립 정보)와 없는 카드(반복 목록)가 필요해 Outlined · Filled로 다시 정의 <span class="adr">ADR-41</span></td></tr></tbody></table>
+    </div>
+    <figure class="pair" data-name="Card" data-figma="assets/figma/card.jpg" data-figma-light="assets/figma/card-light.jpg" data-code="assets/gallery/card-dark.jpg" data-code-light="assets/gallery/card-light.jpg"></figure>
+  </article>
+  <article class="cmp">
+    <div>
+      <h3>5.4 Dialog</h3>
+      <table><tbody><tr><th>구현</th><td>안내 · 확인 · 입력 3종. <code>await dialog.confirm()</code>이 true/false를, <code>dialog.prompt()</code>가 입력값을 돌려준다 <span class="adr">ADR-12</span></td></tr><tr><th>판단</th><td>버튼 크기를 API로 열지 않아 44 터치 영역을 호출하는 쪽이 바꿀 수 없다 <span class="adr">ADR-50</span></td></tr></tbody></table>
+    </div>
+    <figure class="pair" data-name="Dialog" data-figma="assets/figma/dialog.jpg" data-figma-light="assets/figma/dialog-light.jpg" data-code="assets/gallery/dialog-dark.jpg" data-code-light="assets/gallery/dialog-light.jpg"></figure>
+  </article>
+  <article class="cmp">
+    <div>
+      <h3>5.5 BottomSheet</h3>
+      <table><tbody><tr><th>구현</th><td><code>@gorhom/bottom-sheet</code> 대신 직접 구현. 단일 · 다중 스냅, 드래그와 내부 스크롤 양립, 키보드가 올라와도 시트가 가려지지 않음 <span class="adr">ADR-29 – 31</span></td></tr><tr><th>판단</th><td>제스처와 위치 계산을 Reanimated worklet으로 UI 스레드에서 처리</td></tr></tbody></table>
+    </div>
+    <figure class="pair" data-name="BottomSheet" data-figma="assets/figma/bottomsheet.jpg" data-figma-light="assets/figma/bottomsheet-light.jpg" data-code="assets/gallery/bottom-sheet-single-snap-dark.jpg" data-code-light="assets/gallery/bottom-sheet-single-snap-light.jpg"></figure>
+  </article>
+  <article class="cmp">
+    <div>
+      <h3>5.6 Toast</h3>
+      <table><tbody><tr><th>구현</th><td>성공 · 오류 · 정보 3종. 표시 1건 + 대기 최대 3건, 일정 시간 뒤 자동으로 사라지고 X로 바로 닫는다 <span class="adr">ADR-11</span></td></tr><tr><th>판단</th><td>배경과 같은 채움에 <code>border.subtle</code> 1px로 경계를 보이게 한다. 이 방식을 나중에 Chip에도 적용 <span class="adr">ADR-51</span></td></tr></tbody></table>
+    </div>
+    <figure class="pair" data-name="Toast" data-figma="assets/figma/toast.jpg" data-figma-light="assets/figma/toast-light.jpg" data-code="assets/gallery/toast-dark.jpg" data-code-light="assets/gallery/toast-light.jpg"></figure>
+  </article>
+</section>
+
+<section id="issues">
+  <h2>6. 문제 해결 기록</h2>
+  <h3>6.1 라이트 모드에서 탭 밑줄과 카드 테두리가 보이지 않음</h3>
+  <table><tbody>
+    <tr><th>현상</th><td>라이트 모드에서 Tabs 아래 기준선과 Card 외곽선이 사라졌다. <code>bg.canvas</code>, <code>surface.containerHigh</code>, <code>border.subtle</code> 세 토큰이 같은 값(#E2E8F0)이었다.</td></tr>
+    <tr><th>조치</th><td><ul>
+      <li>테두리 토큰을 모드별로 다시 정하고, surface를 Material 3의 5단계(Lowest – Highest)로 완성 <span class="adr">ADR-37</span></li>
+      <li>다크 surface 5단계의 밝기 간격을 넓히고 테두리·흐린 글자 대비를 맞춤 <span class="adr">ADR-38</span></li>
+      <li>쓰이지 않는 토큰 5개를 삭제하고 Figma 변수도 함께 정리</li>
+    </ul></td></tr>
+    <tr><th>결과</th><td>버그 하나에서 시작해 토큰 체계 전체의 겹침을 두 모드 모두에서 정리했다.</td></tr>
+  </tbody></table>
+
+  <h3>6.2 라이브러리 테마 타입이 앱 테마와 충돌</h3>
+  <table><tbody>
+    <tr><th>현상</th><td>LottoStats가 로또 전용 토큰을 더하려 하자 타입 오류가 났다. styled-components의 전역 테마 타입은 하나뿐인데 라이브러리가 그 자리를 먼저 차지하고 있었다.</td></tr>
+    <tr><th>조치</th><td>라이브러리는 전역 선언을 하지 않고 <code>AppTheme</code> 등 타입과 <code>useAppTheme()</code>만 내보낸다. 전역 선언은 앱이 하고, 앱은 라이브러리 타입을 넓혀 자기 토큰을 더한다 <span class="adr">ADR-39</span></td></tr>
+    <tr><th>결과</th><td>앱 토큰을 더해도 충돌하지 않고, 라이브러리 내부 자동완성도 유지된다.</td></tr>
+  </tbody></table>
+
+  <h3>6.3 타입 선언 생성 단계에서 빌드 실패</h3>
+  <table><tbody>
+    <tr><th>현상</th><td>스타일 함수의 테마 인자를 명시한 코드가 선언 파일 생성 단계에서 styled-components 타입 시그니처와 맞지 않아 빌드가 멈췄다.</td></tr>
+    <tr><th>조치</th><td>빌드 전용 tsconfig에서만 타입 검사를 건너뛰고 선언을 생성한다. 에디터와 CI의 타입 검사는 루트 tsconfig로 그대로 돌린다 <span class="adr">ADR-40</span></td></tr>
+    <tr><th>결과</th><td>빌드가 통과하고, 타입 오류는 CI의 타입 검사 단계에서 계속 잡힌다.</td></tr>
+  </tbody></table>
+
+  <h3>6.4 누르기 어려운 컴포넌트 11개</h3>
+  <table><tbody>
+    <tr><th>현상</th><td>ReadyGo 시안 34화면을 디자인 시스템 인스턴스로 조립하다 터치 영역 위반이 반복됐다. 누를 수 있는 컴포넌트를 전수 조사하니 예상한 4개가 아니라 11개가 44 미만이었다.</td></tr>
+    <tr><th>조치</th><td><ul>
+      <li>Button 기본 크기 md를 40에서 44로, SegmentedControl 36에서 44로</li>
+      <li>시각 크기를 유지해야 하는 Button sm(32)은 터치 확장 영역으로 44 확보</li>
+      <li>Dialog · EmptyState · ErrorView의 버튼은 크기를 API로 열지 않아 호출하는 쪽이 접근성 보장을 뒤집지 못하게 함 <span class="adr">ADR-50</span></li>
+    </ul></td></tr>
+    <tr><th>결과</th><td>"44가 기본값"이라고 말할 수 있는 상태가 됐다. Chip 닫기 버튼만 가로 32–34로 남겼다. 더 넓히면 칩 자체의 선택을 가로챈다.</td></tr>
+  </tbody></table>
+
+  <h3>6.5 라이트 모드에서 입력 칩이 사라짐</h3>
+  <table><tbody>
+    <tr><th>현상</th><td>캔버스 위에 놓인 <code>Chip variant="input"</code>이 라이트 모드에서 글자와 닫기 버튼만 떠 보였다. 칩 배경 <code>surface.containerHigh</code>와 <code>bg.canvas</code>가 같은 값이었다.</td></tr>
+    <tr><th>조치</th><td>토큰 값은 그대로 두고 Toast와 같은 방식(같은 채움 + <code>border.subtle</code> 1px)을 적용했다. 다른 토큰으로 바꾸면 카드 위에서 같은 문제가 다시 생긴다 <span class="adr">ADR-51</span></td></tr>
+    <tr><th>결과</th><td>캔버스와 카드 어느 쪽 위에서도 칩 경계가 보인다.</td></tr>
+  </tbody></table>
+
+  <h3>6.6 라이트 모드 삭제 버튼이 지나치게 강함</h3>
+  <table><tbody>
+    <tr><th>현상</th><td>삭제 확인 버튼의 빨강이 라이트 모드에서 과하게 강했다. 오류 글자용 진한 빨강(<code>state.error</code>)을 큰 버튼 배경에도 같이 쓰고 있었다.</td></tr>
+    <tr><th>조치</th><td>버튼 배경 전용 <code>state.errorAction</code>을 새로 두고, 밝기는 유지한 채 채도만 낮췄다(#A83B3B, 흰 글자 대비 6.26:1) <span class="adr">ADR-47</span></td></tr>
+    <tr><th>결과</th><td>오류 글자의 대비는 그대로 두고 버튼만 차분해졌다.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="retro">
+  <h2>7. 회고</h2>
+  <h3>7.1 진행 지표</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><th>기간</th><td>2026.05.19 – 2026.08.14</td><td>v1.0.0 공개부터 v2.3.1까지</td></tr>
+      <tr><th>커밋</th><td>126건</td><td>main 브랜치 기준</td></tr>
+      <tr><th>릴리스</th><td>태그 8개</td><td>v1.0.0 · v1.1.0 · v2.0.0 · v2.1.0 · v2.1.1 · v2.2.0 · v2.3.0 · v2.3.1</td></tr>
+      <tr><th>설계 결정</th><td>ADR 51건</td><td>v1.0.0 공개 시점 13건에서 시작</td></tr>
+      <tr><th>테스트</th><td>61개</td><td>12개 파일. 스토어 4 · 컴포넌트 7 · 예제 앱 1</td></tr>
+      <tr><th>앱 적용</th><td>LottoStats 코드 3,341줄 삭제</td><td>자체 공통 컴포넌트를 세 차례에 나눠 라이브러리로 교체</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.2 잘한 점</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>한 것</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><th>코드 우선 + 즉시 동기화</th><td>토큰이나 컴포넌트를 코드에서 바꾸면 같은 작업에서 Figma 변수와 컴포넌트를 맞췄다</td><td>여섯 컬렉션 개수가 모두 일치하고, 끊어진 변수 참조가 0개다 <span class="adr">ADR-08</span></td></tr>
+      <tr><th>측정으로 정한 색</th><td>토큰 값을 눈대중이 아니라 대비비와 밝기(L*) 값으로 비교해 정했다</td><td>측정한 조합이 모두 AA 이상이고, 다크 surface 단계 간격을 수치로 설명할 수 있다 <span class="adr">ADR-34 · 38</span></td></tr>
+      <tr><th>실사용으로 검증</th><td>라이브러리로 만든 뒤 내 앱에 바로 넣어 쓰며 API를 고쳤다</td><td>테마 타입 충돌, 글꼴 교체, 터치 영역, 칩 대비가 모두 실제 화면에서 드러나 고쳐졌다 <span class="adr">ADR-39 · 48 · 50 · 51</span></td></tr>
+      <tr><th>한 건이 아니라 전체를 고침</th><td>버그 하나를 고칠 때 같은 원인이 다른 곳에도 있는지 전수 조사했다</td><td>탭 밑줄 하나에서 토큰 겹침 전체를, 터치 위반 4건 예상에서 11개 컴포넌트를 정리했다 <span class="adr">ADR-37 · 50</span></td></tr>
+      <tr><th>호출하기 쉬운 API</th><td>Toast·Dialog·BottomSheet·Popup을 함수 하나로 부르고 결과를 Promise로 받게 했다</td><td>앱 루트에 Host를 한 번 두면 어느 화면에서든 <code>await dialog.confirm()</code>으로 끝난다 <span class="adr">ADR-03 · 12</span></td></tr>
+      <tr><th>결정 기록</th><td>결정마다 상황 · 선택 · 포기한 옵션 · 근거 · 결과를 남겼다</td><td>앞선 결정을 고칠 때도 이유를 따라갈 수 있다. 51건</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.3 아쉬운 점</h3>
+  <p>라이브러리를 앱에서 쓰는 개발자의 입장에서 다시 봤을 때 부족한 부분입니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>현상</th><th>원인</th></tr></thead>
+    <tbody>
+      <tr><th>라이트 표면 단계</th><td>라이트 모드에서 <code>surface.containerHigh</code>가 <code>bg.canvas</code>와 같은 값이라, 캔버스 위에 바로 놓이는 강조 표면은 테두리로 보완해야 한다</td><td>모든 표면이 캔버스보다 같거나 밝아야 한다는 규칙을 지키다 사다리 한 칸이 겹쳤다 <span class="adr">ADR-51</span></td></tr>
+      <tr><th>Tooltip 글자</th><td>Tooltip만 글자 크기·줄 높이(12/16)를 직접 적고 있어 앱이 글꼴을 바꿔도 따라가지 않는다</td><td>글꼴 교체 작업(v2.2.0) 때 Figma 시안과 대조한 뒤 정하기로 미뤘다</td></tr>
+      <tr><th>컴포넌트 문서 이미지</th><td>props 문서에서 9개 컴포넌트(Spacer, Divider 등)는 캡처가 없다</td><td>화면 요소가 단순한 컴포넌트부터 캡처를 뒤로 미뤘다</td></tr>
+      <tr><th>웹·Expo</th><td>React Native Web과 Expo 프로젝트에서의 동작은 확인하지 않았다. hover · focus 상태도 없다</td><td>사용처가 iOS·Android 네이티브 앱뿐이라 범위 밖으로 두었다</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.4 다음 프로젝트에 적용할 점</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>적용할 점</th><th>방법</th><th>계기</th></tr></thead>
+    <tbody>
+      <tr><th>접근성 기준을 처음부터</th><td>터치 영역 44와 대비 AA를 컴포넌트 완료 조건에 처음부터 넣는다</td><td>6.4 터치 영역</td></tr>
+      <tr><th>값이 겹치는 토큰을 자동 검사</th><td>서로 겹쳐 놓이는 토큰 쌍(배경과 표면, 표면과 테두리)이 같은 값이면 테스트가 실패하게 한다</td><td>6.1 · 6.5 라이트 모드</td></tr>
+      <tr><th>한 토큰에 한 역할</th><td>글자색과 큰 배경처럼 무게가 다른 용도는 처음부터 토큰을 나눈다</td><td>6.6 삭제 버튼</td></tr>
+      <tr><th>라이브러리는 전역을 차지하지 않는다</th><td>전역 타입·설정은 앱에 맡기고 라이브러리는 타입과 헬퍼만 내보낸다</td><td>6.2 테마 타입</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next">
+  <h2>8. 다음 단계</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>표면 단계 재설계</th><td>라이트 surface 5단계가 캔버스와 겹치지 않도록 다시 설계</td></tr>
+      <tr><th>Tooltip 글꼴 토큰화</th><td>남은 글자 직접 지정을 텍스트 스타일 토큰으로 교체</td></tr>
+      <tr><th>ReadyGo 적용</th><td>두 번째 앱에서 브랜드 색(teal)과 Pretendard로 사용하며 API 검증</td></tr>
+      <tr><th>플랫폼 확장</th><td>Expo SDK 통합, React Native Web 지원과 hover · focus 상태</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+</div>
+
+<footer>
+  <ul>
+    <li><a href="index.html">기획서</a></li>
+    <li><a href="https://github.com/JunKwon91/rn-design-system">GitHub 저장소</a></li>
+    <li><a href="https://github.com/JunKwon91/rn-design-system/blob/main/DECISIONS.md">설계 결정 기록</a></li>
+    <li><a href="https://github.com/JunKwon91/rn-design-system/blob/main/docs/components.md">컴포넌트 문서</a></li>
+  </ul>
+</footer>
+
+<script src="assets/plan.js"></script>
+<script src="assets/ds.js"></script>
+</body>
+</html>

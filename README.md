@@ -1,15 +1,27 @@
 # @junkwon91/rn-design-system
 
+React Native 앱에서 함께 쓰는 디자인 시스템 라이브러리입니다. 라이트·다크 테마 토큰과 8개 카테고리 37개 컴포넌트, 어디서든 부를 수 있는 Toast · Dialog · BottomSheet · Popup을 제공합니다.
+
 [![CI](https://github.com/JunKwon91/rn-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/JunKwon91/rn-design-system/actions/workflows/ci.yml)
 ![React Native](https://img.shields.io/badge/React%20Native-0.81+-61DAFB?logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)
+![Version](https://img.shields.io/badge/version-2.3.1-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-React Native 디자인 시스템 라이브러리. `styled-components/native` 위에 라이트/다크 테마 토큰을 얹고, 8개 카테고리 37개 컴포넌트와 전역 imperative 유틸(Toast · Dialog · BottomSheet · Popup)을 제공합니다. Figma 원본과 1:1로 정합을 맞췄고, 모든 컴포넌트가 라이트/다크 두 모드를 지원합니다.
+## 문서
+
+| 문서 | 내용 |
+|---|---|
+| [기획서](https://junkwon91.github.io/rn-design-system/) | 목표, 범위·성공 기준, 요구사항, 토큰 설계, 컴포넌트 37개 설계서(Figma 다크·라이트), 기술 결정, 일정 |
+| [결과 보고서](https://junkwon91.github.io/rn-design-system/report.html) | 성공 기준 결과, 계획 대비 변경, 토큰 결과, Figma와 실제 화면 비교, 문제 해결 기록, 회고 |
+| [컴포넌트 레퍼런스](docs/components.md) | 컴포넌트별 props와 스크린샷 |
+| [테마](docs/theme.md) | AppTheme 구조, 토큰 목록, 앱에서 테마 확장하기 |
+| [전역 호출 API](docs/imperative.md) | toast · dialog · bottomSheet · popup 셋업과 호출 방법 |
+| [설계 결정 기록](DECISIONS.md) | ADR 51건 |
 
 ## 스크린샷
 
-한 벌의 테마 토큰으로 라이트/다크가 함께 굴러갑니다.
+한 벌의 토큰으로 라이트와 다크가 함께 바뀝니다. 아래는 저장소에 들어 있는 example 갤러리 앱 화면입니다.
 
 | 라이트 | 다크 |
 |:---:|:---:|
@@ -18,40 +30,38 @@ React Native 디자인 시스템 라이브러리. `styled-components/native` 위
 | | | |
 |:---:|:---:|:---:|
 | ![Button](docs/screenshots/button-dark.png) | ![Input](docs/screenshots/input-dark.png) | ![Switch](docs/screenshots/switch-dark.png) |
-| **Button** — variant · size · 상태 | **Input** — 기본 · 에러 · 비활성 | **Switch** — M3 filled track |
+| **Button** · 형태 · 크기 · 상태 | **Input** · 기본 · 오류 · 비활성 | **Switch** · 켜짐 · 꺼짐 |
 | ![Badge](docs/screenshots/badge-dark.png) | ![DataTable](docs/screenshots/datatable-dark.png) | ![Progress](docs/screenshots/progress-dark.png) |
-| **Badge** — dot · count · label | **DataTable** — 정렬 · 밀도 | **Progress** — Linear · Circular |
+| **Badge** · 점 · 숫자 · 라벨 | **DataTable** · 정렬 · 밀도 | **Progress** · 막대 · 원형 |
 | ![Dialog](docs/screenshots/dialog-dark.png) | ![BottomSheet](docs/screenshots/bottom-sheet-single-snap-dark.png) | ![Toast](docs/screenshots/toast-dark.png) |
-| **Dialog** — imperative 호출 | **BottomSheet** — drag · snap | **Toast** — 큐잉 · 자동 소멸 |
-
-> 전체 컴포넌트의 라이트/다크 스크린샷과 props는 [docs/components.md](docs/components.md)에 있습니다.
+| **Dialog** · 함수 호출 | **BottomSheet** · 드래그 · 높이 단계 | **Toast** · 대기열 · 자동 닫힘 |
 
 ## 특징
 
-- **라이트/다크 완전 지원** — 한 벌의 시맨틱 토큰을 두 모드에 매핑. 컴포넌트 코드는 모드를 모르고, 테마만 바꾸면 전체가 전환됩니다.
-- **2단계 색상 토큰** — primitive(원시 색) → semantic(의미 토큰) 구조. WCAG 대비를 측정해 토큰 값을 정했습니다.
-- **전역 imperative 유틸** — `toast.success(...)`처럼 어디서든 호출. Zustand 스토어 + 앱 루트 Host 1회 마운트로 동작하며, 큐잉·순차 표시를 관리합니다.
-- **Reanimated v4 애니메이션** — Switch·SegmentedControl·BottomSheet·Progress·Tooltip 등에 UI 스레드 애니메이션 적용.
-- **Figma 원본 정합** — 각 컴포넌트가 Figma Variable과 1:1로 맞춰져 있습니다.
-- **타입 안전** — 앱에서 `DefaultTheme`을 `AppTheme`으로 확장하면 styled 콜백 안에서 토큰 자동완성·오타 검사가 동작합니다.
-- **테스트 & CI** — 스토어 유닛 + 컴포넌트 접근성 쿼리 테스트, GitHub Actions로 lint·타입체크·테스트·빌드를 Node 22/24에서 검증합니다.
+- **라이트·다크** · 의미 토큰 28개를 두 모드에 각각 연결했습니다. 컴포넌트는 현재 모드를 모르고, 테마만 바꾸면 전체가 바뀝니다.
+- **2단계 색 토큰** · 원시 색 44개 → 의미 토큰 28개. 글자와 배경 대비는 WCAG AA 이상으로 맞췄습니다.
+- **함수로 부르는 모달** · `toast.success()`, `await dialog.confirm()`처럼 화면 어디서든 부릅니다. 앱 루트에 Host를 한 번만 두면 되고, 여러 건은 순서대로 보여 줍니다.
+- **UI 스레드 애니메이션** · Switch · SegmentedControl · BottomSheet · Progress · Tooltip 등은 Reanimated 4로 움직입니다.
+- **Figma와 같은 값** · 색 · 글꼴 · 간격 · 둥글기 토큰을 Figma 변수와 같은 이름과 값으로 둡니다.
+- **타입 안전** · 앱에서 `DefaultTheme`을 `AppTheme`으로 확장하면 styled 안에서 토큰이 자동완성되고 오타는 컴파일 단계에서 잡힙니다.
+- **테스트와 CI** · jest 12개 파일 61개 테스트. GitHub Actions가 Node 22 · 24에서 lint → 타입 검사 → 테스트 → 빌드를 확인합니다.
 
 ## 한눈에
 
-| 항목 | 값 |
+| 항목 | 내용 |
 |---|---|
-| 컴포넌트 | 37개 (시각 33 + Host 4), 8개 카테고리 |
-| 테마 | 라이트/다크, 2단계 토큰(primitive + semantic) |
+| 컴포넌트 | 37개 (화면 요소 33 + 전역 Host 4), 8개 카테고리 |
+| 토큰 | 원시 색 44 · 의미 색 28 · 글꼴 12 · 간격 14 · 둥글기 7 · 상호작용 2 |
 | 코어 | React Native 0.81+ · React 19 · TypeScript · styled-components 6 |
-| 애니메이션 | Reanimated v4 (+ react-native-worklets) |
-| 상태·아이콘 | Zustand · lucide-react-native |
-| 배포 | GitHub 태그 설치 (npm 레지스트리 미배포, `private`) |
-| 설계 기록 | [DECISIONS.md](DECISIONS.md) — ADR 47건 |
+| 애니메이션 | Reanimated 4 (+ react-native-worklets) |
+| 상태 · 아이콘 | Zustand · lucide-react-native |
+| 배포 | GitHub 태그로 설치 (npm 레지스트리에는 올리지 않음). 최신 v2.3.1 |
+| 사용처 | [LottoStats](https://github.com/JunKwon91/lotto-stats) |
 
 ## 컴포넌트
 
 | 카테고리 | 수 | 컴포넌트 |
-|---|---|---|
+|---|:---:|---|
 | primitives | 3 | Text · Spacer · Divider |
 | surface | 3 | Screen · Card · Section |
 | action | 3 | Button · IconButton · FAB |
@@ -61,14 +71,14 @@ React Native 디자인 시스템 라이브러리. `styled-components/native` 위
 | feedback | 7 | EmptyState · ErrorView · LoadingView · Skeleton · LinearProgress · CircularProgress · Tooltip |
 | modal | 8 | Toast · Dialog · BottomSheet · Popup (+ 각 Host) |
 
-각 컴포넌트의 props 레퍼런스와 스크린샷: [docs/components.md](docs/components.md)
+컴포넌트별 크기 · 상태 · 규칙은 [기획서 5장](https://junkwon91.github.io/rn-design-system/#components), props는 [컴포넌트 레퍼런스](docs/components.md)에 있습니다.
 
 ## 설치
 
 npm 레지스트리에 배포하지 않고 GitHub 태그로 설치합니다.
 
 ```bash
-npm install '@junkwon91/rn-design-system@github:JunKwon91/rn-design-system#v2.1.1'
+npm install '@junkwon91/rn-design-system@github:JunKwon91/rn-design-system#v2.3.1'
 ```
 
 설치 시 `prepare` 스크립트가 `react-native-builder-bob` 빌드를 실행해 `lib/` 산출물을 생성합니다. peer 의존성 8종은 앱이 직접 설치하며, 한 패키지라도 두 벌이 설치되면 Context·네이티브 모듈 등록이 깨지므로 단일 인스턴스를 보장해야 합니다(`npm ls`로 deduped 확인).
@@ -171,13 +181,6 @@ declare module 'styled-components/native' {
 도메인 토큰을 더하는 방법은 [docs/theme.md](docs/theme.md)를 참고하세요.
 
 </details>
-
-## 문서
-
-- [docs/theme.md](docs/theme.md) — AppTheme 구조 · 토큰 레퍼런스 · 앱에서 테마 확장
-- [docs/components.md](docs/components.md) — 컴포넌트별 props + 라이트/다크 스크린샷
-- [docs/imperative.md](docs/imperative.md) — toast/dialog/bottomSheet/popup 셋업 + 호출 API
-- [DECISIONS.md](DECISIONS.md) — 설계 의사결정 기록
 
 ## 개발
 
