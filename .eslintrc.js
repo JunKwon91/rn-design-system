@@ -1,6 +1,8 @@
 module.exports = {
   root: true,
   extends: '@react-native',
+  // docs/ 는 GitHub Pages용 정적 문서(브라우저 스크립트)라 라이브러리 린트 대상에서 뺀다.
+  ignorePatterns: ['docs/'],
   overrides: [
     {
       // jest 전역(jest/describe/it/expect)을 쓰는 테스트·셋업 파일.
