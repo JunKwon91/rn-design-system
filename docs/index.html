@@ -43,14 +43,14 @@
     <tbody>
       <tr><th>문서명</th><td>rn-design-system 기획서</td><th>버전</th><td>v1.0</td></tr>
       <tr><th>프로젝트</th><td>rn-design-system (개인 프로젝트)</td><th>작성</th><td>JunKwon91</td></tr>
-      <tr><th>기준 시점</th><td>LottoStats에서 분기하기 전 (v1.0.0 이전)</td><th>플랫폼</th><td>React Native (iOS · Android)</td></tr>
+      <tr><th>기준 시점</th><td>각 단계 착수 전 (v1.0.0 분기 · v1.x 보강 · v2.0.0 전환)</td><th>플랫폼</th><td>React Native (iOS · Android)</td></tr>
       <tr><th>담당</th><td>기획 · Figma 디자인 · 개발 1인</td><th>관련 문서</th><td><a href="report.html">결과 보고서</a></td></tr>
     </tbody>
   </table></div>
   <h3>변경 이력</h3>
   <div class="scroll"><table>
     <thead><tr><th>버전</th><th>일자</th><th>내용</th></tr></thead>
-    <tbody><tr><td>v1.0</td><td>2026.12.08</td><td>분기 전 기획 내용과 Figma 구성을 공개용 문서로 정리</td></tr></tbody>
+    <tbody><tr><td>v1.0</td><td>2026.12.08</td><td>분기 전 기획 내용과 Figma 구성을 공개용 문서로 정리</td></tr><tr><td>v1.1</td><td>2026.12.08</td><td>대상과 차별점, 작업 원칙, 단계별 착수 계획(분기 절차 · 보강 계획 · 라이브러리 전환 설계) 추가. 기술 스택 버전 정정</td></tr></tbody>
   </table></div>
 </section>
 
@@ -85,7 +85,18 @@
       </ul>
     </div>
   </div>
-  <h3>1.4 Figma 구성</h3>
+  <h3>1.4 대상과 차별점</h3>
+  <p>1차 사용처는 내 React Native 앱(LottoStats와 이후 만들 앱)입니다. 외부 사용자 확보나 레지스트리 배포는 목표로 두지 않고, 같은 문제를 겪는 개발자가 구조와 결정 기록을 참고할 수 있게 공개합니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>구분</th><th>흔한 방식</th><th>이 프로젝트</th></tr></thead>
+    <tbody>
+      <tr><td class="id">정합</td><td>컴포넌트만 모아 두고 Figma와는 따로 관리</td><td>Figma 변수 · 컴포넌트와 코드 토큰 · props를 1:1로 맞춘다</td></tr>
+      <tr><td class="id">토큰</td><td>자주 쓰는 색만 토큰으로 두고 나머지는 직접 지정</td><td>모든 색을 의미 토큰으로, 라이트 · 다크 전체를 같은 키로 정의한다</td></tr>
+      <tr><td class="id">구현</td><td>Material · iOS 컴포넌트 라이브러리에 기대어 스타일만 덮어씀</td><td>필요한 컴포넌트를 직접 만들어 토큰과 동작을 끝까지 통제한다</td></tr>
+      <tr><td class="id">기록</td><td>사용법만 적은 README</td><td>결정마다 상황 · 선택 · 포기한 옵션 · 근거를 남긴 설계 결정 기록(ADR)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>1.5 Figma 구성</h3>
   <p>DesignSystem Figma 파일은 표지, Foundations(색·글꼴·간격 변수), 컴포넌트 페이지(카테고리 접두사로 정렬), 아이콘 페이지로 구성합니다. 변수는 Light·Dark 두 모드를 가집니다.</p>
 </section>
 
@@ -623,6 +634,7 @@
 
 <section id="tech">
   <h2>7. 기술 결정</h2>
+  <h3>7.1 분기 전 결정</h3>
   <p>분기 전에 내린 결정입니다. 결정마다 상황, 선택, 포기한 옵션, 근거, 결과를 <a href="https://github.com/JunKwon91/rn-design-system/blob/main/DECISIONS.md">DECISIONS.md</a>에 남깁니다.</p>
   <div class="scroll"><table>
     <thead><tr><th>번호</th><th>결정</th><th>이유</th></tr></thead>
@@ -638,11 +650,22 @@
       <tr><td class="id">ADR-12</td><td>Dialog 결과를 Promise로 반환</td><td>확인·입력 결과를 콜백 없이 <code>await</code> 한 줄로 받는다</td></tr>
     </tbody>
   </table></div>
-  <p class="note">기술 스택: React Native 0.81 · React 19 · TypeScript · styled-components 6 · Zustand · lucide-react-native · react-native-svg</p>
+  <p class="note">기술 스택(분기 시점): React Native 0.85 · React 19 · TypeScript · styled-components 6 · Zustand 5 · lucide-react-native · react-native-svg · React Navigation(갤러리 앱)</p>
+  <h3>7.2 작업 원칙</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>원칙</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="id">기록 먼저</td><td>토큰이나 의존성을 하나라도 더하거나 지우면 결정 기록(ADR)을 남긴다</td></tr>
+      <tr><td class="id">4단 확인</td><td>Figma 측정값 · RN 측정값 · 시뮬레이터에서 두 모드 눈으로 확인 · 실제 누름 동작, 네 가지가 모두 맞아야 완료로 본다</td></tr>
+      <tr><td class="id">큰 변경</td><td>여러 컴포넌트에 걸친 변경은 영향 범위를 먼저 정리한 뒤 착수한다</td></tr>
+      <tr><td class="id">문서 시점</td><td>컴포넌트 단위 작업은 코드와 결정 기록까지만 하고, README와 스크린샷은 단계가 끝날 때 한 번에 갱신한다</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="schedule">
   <h2>8. 일정</h2>
+  <h3>8.1 단계</h3>
   <div class="scroll"><table>
     <thead><tr><th>단계</th><th>내용</th><th>관련 항목</th></tr></thead>
     <tbody>
@@ -650,6 +673,49 @@
       <tr><td class="id">v1.x</td><td>Figma 파일을 디자인 시스템 전용으로 분리, 컴포넌트 보강, 대비 점검과 토큰 정리</td><td>S2, S3</td></tr>
       <tr><td class="id">v2.0.0</td><td>설치해서 쓰는 라이브러리로 전환하고 LottoStats가 직접 사용</td><td>S4, S5</td></tr>
       <tr><td class="id">v2.x 이후</td><td>Expo SDK 통합, React Native Web 지원, Storybook</td><td>범위 밖</td></tr>
+    </tbody>
+  </table></div>
+  <h3>8.2 v1.0.0 분기 절차</h3>
+  <p>LottoStats 저장소는 백업 브랜치로 보존하고, 새 프로젝트에 디자인 시스템 코드만 옮깁니다. 단계마다 확인하고, 커밋은 공개 직전에 한 번에 합니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th class="c">순서</th><th>작업</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>준비</td><td>LottoStats에 백업 브랜치를 만들어 원격에 올린다</td></tr>
+      <tr><td class="c">2</td><td>새 프로젝트</td><td>React Native CLI로 새 프로젝트를 만들고 iOS · Android 기본 화면이 뜨는지 확인한다</td></tr>
+      <tr><td class="c">3</td><td>의존성</td><td>LottoStats와 같은 버전으로 필요한 것만 옮긴다. 로또 캐시용 MMKV와 API 호출용 axios 같은 도메인 전용 의존성은 옮기지 않는다</td></tr>
+      <tr><td class="c">4</td><td>설정</td><td>babel · tsconfig의 <code>@/*</code> 경로 별칭, ESLint · Prettier, .gitignore를 옮긴다</td></tr>
+      <tr><td class="c">5</td><td>코드</td><td>컴포넌트 7개 카테고리, theme, Toast · Dialog 스토어만 옮긴다. 화면 · 내비게이션 · API · 로또 타입은 제외하고, 색 토큰에서 당첨공 색(<code>ball.*</code>)을 지운다</td></tr>
+      <tr><td class="c">6</td><td>갤러리</td><td>설정 화면을 갤러리 화면으로 바꾸고, 예시 문구의 로또 표현을 일반 문구로 바꾼다 (예: "회차 번호 입력" → "텍스트 입력")</td></tr>
+      <tr><td class="c">7</td><td>검증</td><td>iOS · Android에서 갤러리 렌더, 모드 자동 전환, Toast 3종, Dialog 3종, 입력 Dialog와 키보드 충돌 여부를 확인한다</td></tr>
+      <tr><td class="c">8</td><td>문서</td><td>README, 설계 결정 기록, LICENSE, 라이트 · 다크 스크린샷을 준비한다</td></tr>
+      <tr><td class="c">9</td><td>공개</td><td>저장소를 공개하고 v1.0.0 태그를 단다</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">앱으로 배포하지 않으므로 번들 ID와 앱 아이콘은 바꾸지 않습니다. Figma 파일은 이 단계에서는 LottoStats 파일을 함께 쓰고, v1.x에서 분리합니다.</p>
+
+  <h3>8.3 v1.x 보강 계획</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>계획</th></tr></thead>
+    <tbody>
+      <tr><td class="id">Figma 분리</td><td>LottoStats Figma를 복제해 DesignSystem 파일로 만든다. 로또 전용 페이지 5개(화면 · 당첨공 · 하단 내비게이션 · 앱 아이콘 · 블로그 썸네일)와 당첨공 변수 12개를 지우고, 컴포넌트 페이지를 카테고리 접두사로 다시 정렬한다. 이후 새 컴포넌트는 이 파일에만 그린다</td></tr>
+      <tr><td class="id">컴포넌트 추가</td><td>입력 계열 Checkbox · Radio · Switch와 Badge · FAB · Skeleton · Chip · Progress · Tooltip · BottomSheet를 후보로 둔다. Avatar는 뒤로 미룬다</td></tr>
+      <tr><td class="id">정리 대기</td><td>다크 모드 삭제 버튼 대비 측정, surface 단계 명도 재설계, 눌림 · 비활성 상태 표현 통일, Tabs · SegmentedControl · SettingsRow API 확장, hover 상태 전략</td></tr>
+      <tr><td class="id">다음 단계 조건</td><td>Figma 분리 완료, 컴포넌트 3개 이상 추가, 정리 대기 항목 해결 또는 이관, 두 모드 대비 점검, 버전 태그. API 안정성은 라이브러리로 만든 뒤 내 앱에서 직접 쓰며 확인한다</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8.4 v2.0.0 라이브러리 전환 설계</h3>
+  <p>내 앱에서 설치해 쓰는 것이 목적이므로, 외부 배포를 위한 구성은 넣지 않는 쪽으로 정했습니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>선택</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td class="id">저장소</td><td>단일 저장소, 갤러리 앱은 <code>example/</code>로 이동</td><td>라이브러리가 하나라 workspace 구성은 CI만 복잡해진다. 라이브러리에서 데모를 참조하는 곳이 없어 깔끔하게 나뉜다</td></tr>
+      <tr><td class="id">패키지 이름</td><td><code>@junkwon91/rn-design-system</code></td><td>scope로 이름 충돌을 피하고, 더는 시작 템플릿이 아니므로 starter를 뺀다</td></tr>
+      <tr><td class="id">빌드</td><td>react-native-builder-bob</td><td>commonjs · module · 타입 선언을 한 번에 만든다. 경로 별칭을 상대 경로로 바꾸고 선언 전용 tsconfig를 둔다</td></tr>
+      <tr><td class="id">진입점</td><td>단일 배럴 <code>src/index.ts</code></td><td>모두 이름 있는 export이고 이름이 겹치지 않아 <code>import { Button, Card }</code> 한 줄로 쓴다</td></tr>
+      <tr><td class="id">의존성 경계</td><td>peer 8종, dependencies 2종</td><td>react · react-native · styled-components · reanimated · gesture-handler · svg · safe-area-context · worklets는 앱과 한 벌만 있어야 하므로 peer로 둔다. lucide-react-native · zustand는 함께 설치한다. 내비게이션 등 갤러리 전용 의존성은 뺀다</td></tr>
+      <tr><td class="id">배포 방식</td><td>전환 뒤 결정</td><td>npm · GitHub 태그 · 로컬 링크 모두 같은 빌드 구조가 필요하므로 마지막에 정한다</td></tr>
+      <tr><td class="id">진행 순서</td><td>구조 재편 → 패키지 설정 → 빌드 산출물 확인 → 앱 적용</td><td>앱 적용은 카테고리 묶음 단위로 나눠, 묶음마다 시뮬레이터에서 두 모드를 확인한다</td></tr>
     </tbody>
   </table></div>
   <p class="note">각 단계의 실제 결과와 계획 대비 변경은 <a href="report.html">결과 보고서</a>에 정리했습니다.</p>
